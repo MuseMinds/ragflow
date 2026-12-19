@@ -9,14 +9,14 @@ permissions:
 jobs:
   publish-qualified-image:
     runs-on: ubuntu-24.04
-    environment: develop
+    environment: production
     permissions:
       contents: read
       id-token: write
       packages: write
     env:
       SOURCE_DIGEST: sha256:66bf84d5668062d1463c96892809737533669d76c51c7e40366a5a26a02fa46b
-      SOURCE_REPOSITORY: musemind/develop/rag/ragflow
+      SOURCE_REPOSITORY: ${{ vars.ECR_REPOSITORY_PRODUCTION }}
       SOURCE_TAG: qualified-66bf84d56680
       TARGET_IMAGE: ghcr.io/museminds/ragflow
       TARGET_TAG: 90eb476a92f707bc72f14b19ab11a6ad80ba827f-linux-amd64
@@ -24,8 +24,8 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@451ce2a72e8d729a59ebeaacab82dbce58e7af4c # v6
         with:
-          aws-region: ${{ vars.AWS_REGION_DEVELOP }}
-          role-to-assume: ${{ vars.AWS_IMAGE_PUBLISHER_ROLE_ARN_DEVELOP }}
+          aws-region: ${{ vars.AWS_REGION_PRODUCTION }}
+          role-to-assume: ${{ vars.AWS_IMAGE_PUBLISHER_ROLE_ARN_PRODUCTION }}
 
       - id: ecr
         name: Log in to Amazon ECR

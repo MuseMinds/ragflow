@@ -37,8 +37,10 @@ The shared Develop/Production rules (gitlink pinning, release only through
 the workspace `AGENTS.md`. A component push, workflow or image is never Production release
 authority. Component-specific facts:
 
-- Root `develop` pins the verified fork commit and immutable digest; Production receives only the
-  release-pinned qualified digest.
+- The AWS Develop environment is suspended (ADR-0237). The governed candidate is built from the
+  protected `musemind` branch and published directly to the Production registry through the
+  `production` GitHub environment; root `develop` pins the verified fork commit and immutable
+  digest, and the release uses that digest without rebuilding.
 - Any new Production provider generation or changed semantics requires the canonical
   impact-specific qualification and decision route.
 
